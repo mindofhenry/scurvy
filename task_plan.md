@@ -9,8 +9,8 @@ Wire `!download <magnet>` in bot.py to qBittorrent Web UI API, all blocking I/O 
 - [x] Check .env for required vars (QB_HOST, QB_USER, QB_PASS)
 - [x] Check requirements.txt — qbittorrent-api already present
 - [x] Create planning files
-- [ ] Create branch `min-49-download-command`
-- [ ] Update bot.py: add magnet validation, name/hash in reply, console logging
-- [ ] Commit changes to branch
-- [ ] Manual end-to-end test with Linux ISO magnet
+- [x] Create branch `min-49-download-command`
+- [x] Update bot.py: add magnet validation, name/hash in reply, console logging
+- [x] Commit changes to branch (f626131)
+- [ ] Manual end-to-end test with Linux ISO magnet — Henry to run on Mini-PC
 - [ ] Update findings.md and progress.md with test results
