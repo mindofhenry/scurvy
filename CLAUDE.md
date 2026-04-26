@@ -5,7 +5,6 @@ This file is the project context for Claude Code working in `C:\Dev\scurvy`. Rea
 ---
 
 ## Project Summary
-
 Scurvy is a Discord bot that lets users search for and download Linux ISOs (and similar legally-distributed torrents) via qBittorrent on a home Mini-PC, routed through PIA VPN. The bot lives on the Mini-PC, not the Linode.
 
 - **Repo:** <https://github.com/mindofhenry/scurvy>
@@ -20,7 +19,10 @@ Scurvy is a Discord bot that lets users search for and download Linux ISOs (and 
 - **Language:** Python 3 (venv at `C:\Dev\scurvy\venv`)
 - **Discord library:** [discord.py](http://discord.py) (async)
 - **Torrent client:** qBittorrent Web UI on `localhost:8080`, listening port `55011` bound to `wgpia0`
+- **Search source:** Prowlarr (native Windows install, web UI at `http://10.0.0.80:9696`, API at `/api/v1/search`)
+- **Cloudflare bypass:** FlareSolverr running in Docker on Mini-PC at `http://localhost:8191`, wired into Prowlarr as an Indexer Proxy (tag: `cloudflare`). Used for indexers behind Cloudflare anti-bot (1337x, etc.).
 - **VPN:** PIA WireGuard, adapter `wgpia0`, kill switch Always, port forwarding ON
+- **Container runtime:** Docker is installed on the Mini-PC (and on the Linode). Either machine can host containers — choose based on what the service needs (e.g. FlareSolverr lives on Mini-PC because Prowlarr is local).
 - **Secrets:** `.env` file (gitignored)
 
 ---
@@ -41,6 +43,8 @@ Current and planned keys:
 - `QB_HOST` — qBittorrent host (typically `http://localhost:8080`)
 - `QB_USER` — qBittorrent Web UI username (TBD, ask Henry)
 - `QB_PASS` — qBittorrent Web UI password (TBD, ask Henry)
+- `PROWLARR_URL` — Prowlarr base URL (typically `http://10.0.0.80:9696`)
+- `PROWLARR_API_KEY` — Prowlarr API key (Settings → General → Security)
 - `STAGING_DIR` — path on external drive for completed downloads (TBD, ask Henry)
 - `COMCAST_IP_PREFIX` — for MIN-52 VPN pre-flight check (proposed)
 - `EXPECTED_VPN_COUNTRY` — alternate proposal for MIN-52 (proposed)
