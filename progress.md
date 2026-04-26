@@ -15,6 +15,8 @@
    - Added `!search` command: validates auth + non-empty query, GETs Prowlarr `/api/v1/search` with URL-encoded params, sorts by seeders desc, top 5, posts embed with 1️⃣–5️⃣ field per result, reacts with emojis, `bot.wait_for("reaction_add")` 60s timeout filtered to ctx.author + this msg + valid emojis, on timeout edits footer to "⏱️ Selection expired.", on pick prefers `magnetUrl` else `downloadUrl`, submits via `asyncio.to_thread(_qb_add, ...)`, confirms with title.
    - Did not change `!download` (stays internal/test per CLAUDE.md).
 8. Syntax-checked with venv Python — clean. Verified aiohttp 3.13.5 importable.
+9. Committed to branch `min-53-search-command` (37505e3). Branch is based on `min-49-download-command` (since main has only README); will need to merge or rebase after MIN-49 lands on main.
+10. Awaiting Henry to run live end-to-end test on Mini-PC: `!search ubuntu` (or similar) → confirm embed appears with 5 results → react 1️⃣ → confirm `✅ Downloading: **<title>**` reply → confirm qBittorrent shows the torrent downloading bound to `wgpia0`.
 
 ## Prior MIN-49 progress (preserved for context)
 

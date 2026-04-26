@@ -17,8 +17,8 @@ Implement public-facing `!search <query>` command in bot.py. Queries Prowlarr, p
 - [x] Add size formatter (bytes → "1.42 GB")
 - [x] Implement `!search` command: validate, query Prowlarr, sort by seeders, top 5, embed + emoji reactions, wait_for reaction (60s timeout), submit to qBittorrent, confirm in chat
 - [x] Syntax-check bot.py with venv Python
-- [ ] Commit to min-53 branch
-- [ ] Hand off to Henry for live end-to-end test on Mini-PC
+- [x] Commit to min-53 branch (37505e3)
+- [ ] Hand off to Henry for live end-to-end test on Mini-PC (`!search ubuntu` → pick 1️⃣ → confirm qBittorrent shows it bound to wgpia0)
 - [ ] Update findings.md/progress.md with test results
 
 ## Notes
